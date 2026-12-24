@@ -8,24 +8,12 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --navy:#10264B;
-  --navy2:#183761;
-  --gold:#B99A50;
-  --bg:#F4F6FA;
-  --white:#fff;
-  --text:#24334A;
-  --muted:#8290A3;
-  --border:#E8ECF2;
-  --green:#16845B;
-}
+:root{--navy:#10264B;--navy2:#183761;--gold:#B99A50;--bg:#F4F6FA;--text:#24334A;--muted:#8290A3;--border:#E8ECF2;--green:#16845B}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:'Cairo',sans-serif;color:var(--text)}
 button,input,select,textarea{font-family:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-
-/* Login */
 #loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#10264B,#1D416B)}
 .login-card{width:100%;max-width:420px;background:#fff;border-radius:22px;padding:38px;box-shadow:0 20px 60px #07172d55}
 .logo-mark{width:58px;height:58px;border-radius:17px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:27px;font-weight:800;margin:0 auto 15px}
@@ -35,12 +23,11 @@ button{cursor:pointer}
 .field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
 .field input,.field select,.field textarea{width:100%;border:1px solid var(--border);border-radius:10px;padding:12px 13px;background:#fff;font-size:14px;outline:none;color:var(--text)}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #B99A5018}
-.primary-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:700;font-size:14px;transition:.2s}
+.primary-btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;font-size:13px;transition:.2s}
 .primary-btn:hover{background:var(--navy2)}
+.primary-btn:disabled,.outline-btn:disabled{opacity:.6;cursor:not-allowed}
 .full{width:100%}
 .message{font-size:13px;margin-top:12px;text-align:center;color:#B42318}
-
-/* App layout */
 #app{min-height:100vh}
 .sidebar{width:255px;background:var(--navy);color:#fff;position:fixed;right:0;top:0;bottom:0;padding:25px 16px;display:flex;flex-direction:column;z-index:5}
 .brand{display:flex;align-items:center;gap:12px;padding:0 8px 28px;border-bottom:1px solid #ffffff20}
@@ -59,14 +46,11 @@ button{cursor:pointer}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px;gap:15px}
 .topbar h1{font-size:24px;color:var(--navy);margin:0;font-weight:800}
 .topbar p{font-size:13px;color:var(--muted);margin:3px 0 0}
-.top-actions{display:flex;align-items:center;gap:10px}
 .date-label{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--border);padding:9px 13px;border-radius:9px}
-.page{display:none}
-.page.active{display:block}
+.page{display:none}.page.active{display:block}
 .welcome{background:linear-gradient(110deg,#10264B,#23466F);border-radius:17px;padding:25px 28px;color:#fff;margin-bottom:22px;position:relative;overflow:hidden}
 .welcome:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff20;border-radius:50%;left:30px;top:-80px}
-.welcome h2{margin:0 0 5px;font-size:21px}
-.welcome p{margin:0;color:#d4deeb;font-size:13px}
+.welcome h2{margin:0 0 5px;font-size:21px}.welcome p{margin:0;color:#d4deeb;font-size:13px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:24px}
 .stat-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;align-items:center;gap:13px}
 .stat-icon{width:45px;height:45px;border-radius:12px;background:#F1F4F8;color:var(--navy);display:grid;place-items:center;font-size:20px}
@@ -79,12 +63,13 @@ button{cursor:pointer}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
 .panel-head h3{margin:0;color:var(--navy);font-size:16px}
 .panel-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
-.outline-btn{background:#fff;border:1px solid var(--border);border-radius:9px;padding:9px 13px;color:var(--navy);font-size:12px;font-weight:700}
+.outline-btn{background:#fff;border:1px solid var(--border);border-radius:9px;padding:7px 11px;color:var(--navy);font-size:11px;font-weight:700}
 .outline-btn:hover{border-color:var(--gold)}
+.delete-btn{color:#B54747;border-color:#F0DADA}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
+table{width:100%;border-collapse:collapse;min-width:750px}
 th{text-align:right;color:var(--muted);font-size:11px;font-weight:700;background:#F8F9FB;padding:12px}
-td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px}
+td{padding:12px;border-bottom:1px solid var(--border);font-size:12px}
 tr:last-child td{border-bottom:0}
 .status{display:inline-block;padding:4px 9px;border-radius:20px;background:#F8F3E8;color:#98772F;font-size:11px}
 .status.good{background:#EAF6F0;color:#16845B}
@@ -92,385 +77,461 @@ tr:last-child td{border-bottom:0}
 .empty{text-align:center;color:var(--muted);padding:30px;font-size:13px}
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 15px}
 .form-grid .wide{grid-column:1/-1}
-.search-row{display:flex;gap:10px;margin-bottom:15px}
-.search-row input{flex:1;min-width:0;border:1px solid var(--border);border-radius:10px;padding:11px 13px;font-family:inherit;outline:none}
-.search-row input:focus{border-color:var(--gold)}
+.search-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:15px}
+.search-row input,.search-row select{width:100%;min-width:0;border:1px solid var(--border);border-radius:10px;padding:11px 13px;font-family:inherit;outline:none;background:#fff}
+.search-row input:focus,.search-row select:focus{border-color:var(--gold)}
 .feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
 .feature-card{border:1px solid var(--border);border-radius:13px;padding:20px;background:#fff}
 .feature-card .feature-icon{font-size:24px;color:var(--gold)}
 .feature-card h3{color:var(--navy);font-size:15px;margin:8px 0 5px}
 .feature-card p{color:var(--muted);font-size:12px;line-height:1.8;margin:0}
 .notice{background:#FBF8F0;border:1px solid #E9DDBD;color:#806A35;padding:13px 15px;border-radius:10px;font-size:12px;line-height:1.8;margin-top:15px}
-#toast{position:fixed;bottom:22px;left:22px;background:#17375D;color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;box-shadow:0 8px 25px #0002;z-index:20;display:none;max-width:90%}
+#toast{position:fixed;bottom:22px;left:22px;background:#17375D;color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;box-shadow:0 8px 25px #0002;z-index:30;display:none;max-width:90%}
 .mobile-menu{display:none}
+.modal-backdrop{position:fixed;inset:0;background:#07172d88;z-index:15;display:none;align-items:center;justify-content:center;padding:15px}
+.modal-backdrop.open{display:flex}
+.modal{width:100%;max-width:680px;max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 60px #07172d44}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-head h3{margin:0;color:var(--navy);font-size:18px}
+.close-btn{border:0;background:#F1F3F6;border-radius:9px;width:35px;height:35px;font-size:20px;color:var(--navy)}
+.modal-actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}
+.details-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.detail-item{padding:12px;background:#F7F8FA;border-radius:10px;min-width:0}
+.detail-item small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+.detail-item strong{font-size:13px;overflow-wrap:anywhere}
+.detail-item.wide{grid-column:1/-1}
 @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:750px){
- .sidebar{width:250px;transform:translateX(100%);transition:.25s}
- .sidebar.open{transform:translateX(0)}
- .main{margin-right:0;padding:20px 14px}
- .mobile-menu{display:inline-block;background:var(--navy);color:white;border:0;border-radius:9px;padding:9px 12px;font-size:17px}
- .topbar{align-items:flex-start}
- .topbar h1{font-size:20px}
- .date-label{display:none}
- .stats{gap:9px}
- .stat-card{padding:12px;gap:8px}
- .stat-icon{width:37px;height:37px}
- .stat-card strong{font-size:20px}
- .stat-card small{font-size:10px}
- .welcome{padding:20px}
- .welcome h2{font-size:18px}
- .form-grid,.feature-grid{grid-template-columns:1fr}
- .form-grid .wide{grid-column:auto}
- .panel{padding:15px}
+.sidebar{width:250px;transform:translateX(100%);transition:.25s}
+.sidebar.open{transform:translateX(0)}
+.main{margin-right:0;padding:20px 14px}
+.mobile-menu{display:inline-block;background:var(--navy);color:white;border:0;border-radius:9px;padding:9px 12px;font-size:17px}
+.topbar{align-items:flex-start}.topbar h1{font-size:20px}
+.date-label{display:none}.stats{gap:9px}
+.stat-card{padding:12px;gap:8px}.stat-icon{width:37px;height:37px}
+.stat-card strong{font-size:20px}.stat-card small{font-size:10px}
+.welcome{padding:20px}.welcome h2{font-size:18px}
+.form-grid,.feature-grid{grid-template-columns:1fr}
+.form-grid .wide{grid-column:auto}
+.panel{padding:15px}
+.search-row{grid-template-columns:1fr}
+.details-grid{grid-template-columns:1fr}
+.detail-item.wide{grid-column:auto}
 }
 </style>
 </head>
 <body>
 
 <section id="loginScreen">
-  <div class="login-card">
-    <div class="logo-mark">ع</div>
-    <h1>عقارك</h1>
-    <p>منصة إدارة العملاء العقاريين</p>
-    <form id="loginForm">
-      <div class="field">
-        <label>البريد الإلكتروني</label>
-        <input id="email" type="email" required placeholder="أدخل بريدك الإلكتروني">
-      </div>
-      <div class="field">
-        <label>كلمة المرور</label>
-        <input id="password" type="password" required placeholder="أدخل كلمة المرور">
-      </div>
-      <button class="primary-btn full" id="loginBtn" type="submit">تسجيل الدخول</button>
-      <div id="loginMessage" class="message"></div>
-    </form>
-  </div>
+<div class="login-card">
+<div class="logo-mark">ع</div>
+<h1>عقارك</h1>
+<p>منصة إدارة العملاء العقاريين</p>
+<form id="loginForm">
+<div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" required placeholder="أدخل بريدك الإلكتروني"></div>
+<div class="field"><label>كلمة المرور</label><input id="password" type="password" required placeholder="أدخل كلمة المرور"></div>
+<button class="primary-btn full" id="loginBtn" type="submit">تسجيل الدخول</button>
+<div id="loginMessage" class="message"></div>
+</form>
+</div>
 </section>
 
 <div id="app" class="hidden">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <div class="brand-icon">ع</div>
-      <div><h2>عقارك</h2><small>نظام إدارة العملاء العقاريين</small></div>
-    </div>
-    <div class="menu-label">القائمة الرئيسية</div>
-    <button class="nav-btn active" data-page="dashboard"><span class="ico">▦</span> لوحة التحكم</button>
-    <button class="nav-btn" data-page="add"><span class="ico">＋</span> إضافة عميل جديد</button>
-    <button class="nav-btn" data-page="leads"><span class="ico">♙</span> قاعدة بيانات العملاء</button>
-    <button class="nav-btn" data-page="search"><span class="ico">⌕</span> البحث عن عملاء جدد</button>
-    <div class="menu-label">إدارة العمل</div>
-    <button class="nav-btn" data-page="messages"><span class="ico">◉</span> رسائل واتساب</button>
-    <button class="nav-btn" data-page="reports"><span class="ico">▤</span> التقارير</button>
-    <button class="nav-btn" data-page="employees"><span class="ico">♧</span> إدارة الموظفين</button>
-    <div class="sidebar-bottom">
-      <div class="user-mini" id="userEmail">الحساب الحالي</div>
-      <button class="nav-btn logout" id="logoutBtn"><span class="ico">↪</span> تسجيل الخروج</button>
-    </div>
-  </aside>
+<aside class="sidebar" id="sidebar">
+<div class="brand"><div class="brand-icon">ع</div><div><h2>عقارك</h2><small>نظام إدارة العملاء العقاريين</small></div></div>
+<div class="menu-label">القائمة الرئيسية</div>
+<button class="nav-btn active" data-page="dashboard"><span class="ico">▦</span> لوحة التحكم</button>
+<button class="nav-btn" data-page="add"><span class="ico">＋</span> إضافة عميل جديد</button>
+<button class="nav-btn" data-page="leads"><span class="ico">♙</span> قاعدة بيانات العملاء</button>
+<button class="nav-btn" data-page="search"><span class="ico">⌕</span> البحث عن عملاء جدد</button>
+<div class="menu-label">إدارة العمل</div>
+<button class="nav-btn" data-page="messages"><span class="ico">◉</span> رسائل واتساب</button>
+<button class="nav-btn" data-page="reports"><span class="ico">▤</span> التقارير</button>
+<button class="nav-btn" data-page="employees"><span class="ico">♧</span> إدارة الموظفين</button>
+<div class="sidebar-bottom">
+<div class="user-mini" id="userEmail">الحساب الحالي</div>
+<button class="nav-btn logout" id="logoutBtn"><span class="ico">↪</span> تسجيل الخروج</button>
+</div>
+</aside>
 
-  <main class="main">
-    <header class="topbar">
-      <div style="display:flex;align-items:center;gap:12px">
-        <button class="mobile-menu" id="mobileMenu">☰</button>
-        <div><h1 id="pageTitle">لوحة التحكم</h1><p>مرحباً بك في منصة عقارك لإدارة العملاء</p></div>
-      </div>
-      <div class="top-actions"><div class="date-label" id="todayDate"></div></div>
-    </header>
+<main class="main">
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:12px">
+<button class="mobile-menu" id="mobileMenu">☰</button>
+<div><h1 id="pageTitle">لوحة التحكم</h1><p>مرحباً بك في منصة عقارك لإدارة العملاء</p></div>
+</div>
+<div class="date-label" id="todayDate"></div>
+</header>
 
-    <section class="page active" id="page-dashboard">
-      <div class="welcome">
-        <h2>أهلاً بك في عقارك 👋</h2>
-        <p>تابع عملاءك ونظّم فرص البيع من مكان واحد.</p>
-      </div>
-      <div class="stats">
-        <div class="stat-card"><div class="stat-icon">♙</div><div><small>إجمالي العملاء</small><strong id="totalCount">0</strong></div></div>
-        <div class="stat-card"><div class="stat-icon">◷</div><div><small>عملاء غير مؤكدين</small><strong id="pendingCount">0</strong></div></div>
-        <div class="stat-card"><div class="stat-icon">✓</div><div><small>عملاء جادون</small><strong id="seriousCount">0</strong></div></div>
-        <div class="stat-card"><div class="stat-icon">▣</div><div><small>عملاء تم التواصل معهم</small><strong id="contactedCount">0</strong></div></div>
-      </div>
-      <div class="panel">
-        <div class="panel-head">
-          <div><h3>أحدث العملاء</h3><p>آخر العملاء المضافين إلى قاعدة البيانات</p></div>
-          <button class="outline-btn" onclick="showPage('leads')">عرض كل العملاء ←</button>
-        </div>
-        <div class="table-wrap"><table><thead><tr><th>اسم العميل</th><th>رقم الهاتف</th><th>نوع العقار</th><th>الميزانية</th><th>الحالة</th></tr></thead><tbody id="recentRows"></tbody></table></div>
-      </div>
-    </section>
+<section class="page active" id="page-dashboard">
+<div class="welcome"><h2>أهلاً بك في عقارك 👋</h2><p>تابع عملاءك ونظّم فرص البيع من مكان واحد.</p></div>
+<div class="stats">
+<div class="stat-card"><div class="stat-icon">♙</div><div><small>إجمالي العملاء</small><strong id="totalCount">0</strong></div></div>
+<div class="stat-card"><div class="stat-icon">◷</div><div><small>عملاء غير مؤكدين</small><strong id="pendingCount">0</strong></div></div>
+<div class="stat-card"><div class="stat-icon">✓</div><div><small>عملاء جادون</small><strong id="seriousCount">0</strong></div></div>
+<div class="stat-card"><div class="stat-icon">▣</div><div><small>عملاء تم التواصل معهم</small><strong id="contactedCount">0</strong></div></div>
+</div>
+<div class="panel">
+<div class="panel-head"><div><h3>أحدث العملاء</h3><p>آخر العملاء المضافين إلى قاعدة البيانات</p></div><button class="outline-btn" onclick="showPage('leads')">عرض كل العملاء ←</button></div>
+<div class="table-wrap"><table><thead><tr><th>اسم العميل</th><th>رقم الهاتف</th><th>نوع العقار</th><th>الميزانية</th><th>الحالة</th><th>التفاصيل</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+</div>
+</section>
 
-    <section class="page" id="page-add">
-      <div class="panel">
-        <div class="panel-head"><div><h3>إضافة عميل جديد</h3><p>أدخل بيانات العميل لحفظها في قاعدة البيانات.</p></div></div>
-        <form id="leadForm">
-          <div class="form-grid">
-            <div class="field"><label>اسم العميل *</label><input name="name" required placeholder="اسم العميل"></div>
-            <div class="field"><label>رقم الهاتف</label><input name="phone" placeholder="رقم الهاتف" inputmode="tel"></div>
-            <div class="field"><label>نوع العقار المطلوب</label>
-              <select name="property_type"><option value="">اختر نوع العقار</option><option>شقة سكنية</option><option>محل تجاري</option><option>وحدة إدارية</option><option>أرض</option><option>فيلا</option><option>أخرى</option></select>
-            </div>
-            <div class="field"><label>الميزانية بالجنيه</label><input name="budget" type="number" min="0" placeholder="مثال: 1500000"></div>
-            <div class="field"><label>المقدم المتاح بالجنيه</label><input name="down_payment" type="number" min="0" placeholder="مثال: 500000"></div>
-            <div class="field"><label>حالة العميل</label>
-              <select name="status"><option>غير مؤكد</option><option>جاد</option><option>تم التواصل</option><option>تم البيع</option><option>غير مهتم</option></select>
-            </div>
-            <div class="field"><label>مصدر العميل</label><input name="source" placeholder="فيسبوك، واتساب، ترشيح..."></div>
-            <div class="field"><label>رابط المنشور</label><input name="post_url" type="url" placeholder="https://..."></div>
-            <div class="field wide"><label>ملاحظات</label><textarea name="notes" rows="3" placeholder="اكتب أي تفاصيل إضافية عن طلب العميل"></textarea></div>
-          </div>
-          <button class="primary-btn" id="saveLeadBtn" type="submit">حفظ بيانات العميل</button>
-        </form>
-      </div>
-    </section>
+<section class="page" id="page-add">
+<div class="panel">
+<div class="panel-head"><div><h3>إضافة عميل جديد</h3><p>أدخل بيانات العميل لحفظها في قاعدة البيانات.</p></div></div>
+<form id="leadForm"><div class="form-grid">
+<div class="field"><label>اسم العميل *</label><input name="name" required placeholder="اسم العميل"></div>
+<div class="field"><label>رقم الهاتف</label><input name="phone" placeholder="رقم الهاتف" inputmode="tel"></div>
+<div class="field"><label>نوع العقار المطلوب</label><select name="property_type"><option value="">اختر نوع العقار</option><option>شقة سكنية</option><option>محل تجاري</option><option>وحدة إدارية</option><option>أرض</option><option>فيلا</option><option>أخرى</option></select></div>
+<div class="field"><label>الميزانية بالجنيه</label><input name="budget" type="number" min="0" placeholder="مثال: 1500000"></div>
+<div class="field"><label>المقدم المتاح بالجنيه</label><input name="down_payment" type="number" min="0" placeholder="مثال: 500000"></div>
+<div class="field"><label>حالة العميل</label><select name="status"><option>غير مؤكد</option><option>جاد</option><option>تم التواصل</option><option>تم البيع</option><option>غير مهتم</option></select></div>
+<div class="field"><label>مصدر العميل</label><input name="source" placeholder="فيسبوك، واتساب، ترشيح..."></div>
+<div class="field"><label>رابط المنشور</label><input name="post_url" type="url" placeholder="https://..."></div>
+<div class="field wide"><label>ملاحظات</label><textarea name="notes" rows="3" placeholder="اكتب أي تفاصيل إضافية عن طلب العميل"></textarea></div>
+</div><button class="primary-btn" id="saveLeadBtn" type="submit">حفظ بيانات العميل</button></form>
+</div>
+</section>
 
-    <section class="page" id="page-leads">
-      <div class="panel">
-        <div class="panel-head"><div><h3>قاعدة بيانات العملاء</h3><p>العملاء المسجلون على حسابك</p></div><button class="primary-btn" onclick="showPage('add')">＋ إضافة عميل</button></div>
-        <div class="search-row"><input id="leadSearch" placeholder="ابحث بالاسم أو رقم الهاتف..."></div>
-        <div class="table-wrap"><table><thead><tr><th>اسم العميل</th><th>رقم الهاتف</th><th>نوع العقار</th><th>الميزانية</th><th>المقدم</th><th>الحالة</th><th>المصدر</th></tr></thead><tbody id="allRows"></tbody></table></div>
-      </div>
-    </section>
+<section class="page" id="page-leads">
+<div class="panel">
+<div class="panel-head"><div><h3>قاعدة بيانات العملاء</h3><p>العملاء المسجلون على حسابك</p></div><button class="primary-btn" onclick="showPage('add')">＋ إضافة عميل</button></div>
+<div class="search-row">
+<input id="leadSearch" placeholder="ابحث بالاسم أو رقم الهاتف...">
+<select id="statusFilter"><option value="">كل الحالات</option><option>غير مؤكد</option><option>جاد</option><option>تم التواصل</option><option>تم البيع</option><option>غير مهتم</option></select>
+<select id="typeFilter"><option value="">كل أنواع العقارات</option><option>شقة سكنية</option><option>محل تجاري</option><option>وحدة إدارية</option><option>أرض</option><option>فيلا</option><option>أخرى</option></select>
+</div>
+<div class="table-wrap"><table><thead><tr><th>اسم العميل</th><th>رقم الهاتف</th><th>نوع العقار</th><th>الميزانية</th><th>المقدم</th><th>الحالة</th><th>المصدر</th><th>الإجراءات</th></tr></thead><tbody id="allRows"></tbody></table></div>
+</div>
+</section>
 
-    <section class="page" id="page-search">
-      <div class="panel">
-        <div class="panel-head"><div><h3>البحث عن عملاء جدد</h3><p>مساحة مخصصة لإضافة مصادر البحث العامة عن الراغبين في الشراء.</p></div></div>
-        <div class="feature-grid">
-          <div class="feature-card"><div class="feature-icon">⌕</div><h3>رصد طلبات الشراء</h3><p>سيتم تخصيص هذا القسم للبحث في المصادر العامة المتاحة عن أشخاص يعلنون عن رغبتهم في شراء عقار.</p></div>
-          <div class="feature-card"><div class="feature-icon">▤</div><h3>مراجعة العملاء المحتملين</h3><p>مراجعة الطلبات والتحقق من جديتها قبل إضافتها إلى قاعدة بيانات العملاء.</p></div>
-        </div>
-        <div class="notice">محرك البحث لم يتم توصيله بعد. هذه واجهة مبدئية فقط، ولا يتم حاليًا جلب منشورات أو بيانات من فيسبوك تلقائيًا.</div>
-      </div>
-    </section>
+<section class="page" id="page-search">
+<div class="panel">
+<div class="panel-head"><div><h3>البحث عن عملاء جدد</h3><p>مساحة مخصصة لإضافة مصادر البحث العامة عن الراغبين في الشراء.</p></div></div>
+<div class="feature-grid">
+<div class="feature-card"><div class="feature-icon">⌕</div><h3>رصد طلبات الشراء</h3><p>سيتم تخصيص هذا القسم للبحث في المصادر العامة المتاحة عن أشخاص يعلنون عن رغبتهم في شراء عقار.</p></div>
+<div class="feature-card"><div class="feature-icon">▤</div><h3>مراجعة العملاء المحتملين</h3><p>مراجعة الطلبات والتحقق من جديتها قبل إضافتها إلى قاعدة بيانات العملاء.</p></div>
+</div>
+<div class="notice">محرك البحث لم يتم توصيله بعد. هذه واجهة مبدئية فقط، ولا يتم حاليًا جلب منشورات أو بيانات من فيسبوك تلقائيًا.</div>
+</div>
+</section>
 
-    <section class="page" id="page-messages">
-      <div class="panel"><h3>رسائل واتساب</h3><p style="color:var(--muted);font-size:13px">سيتم تطوير هذا القسم لاحقًا لعرض قوالب الرسائل ومتابعة التواصل مع العملاء. لا توجد رسائل آلية مفعّلة حاليًا.</p></div>
-    </section>
+<section class="page" id="page-messages"><div class="panel"><h3>رسائل واتساب</h3><p style="color:var(--muted);font-size:13px">سيتم تطوير هذا القسم لاحقًا لعرض قوالب الرسائل ومتابعة التواصل مع العملاء. لا توجد رسائل آلية مفعّلة حاليًا.</p></div></section>
+<section class="page" id="page-reports"><div class="panel"><h3>التقارير</h3><p style="color:var(--muted);font-size:13px">سيتم تطوير التقارير والإحصائيات التفصيلية في مرحلة لاحقة.</p></div></section>
+<section class="page" id="page-employees"><div class="panel"><h3>إدارة الموظفين</h3><p style="color:var(--muted);font-size:13px">التصميم جاهز للتوسع مستقبلًا، لكن حسابات الموظفين وصلاحياتهم لم يتم تفعيلها بعد.</p></div></section>
+</main>
+</div>
 
-    <section class="page" id="page-reports">
-      <div class="panel"><h3>التقارير</h3><p style="color:var(--muted);font-size:13px">سيتم تطوير التقارير والإحصائيات التفصيلية في مرحلة لاحقة.</p></div>
-    </section>
+<!-- نافذة تعديل العميل -->
+<div class="modal-backdrop" id="editBackdrop">
+<div class="modal">
+<div class="modal-head"><h3>تعديل بيانات العميل</h3><button class="close-btn" type="button" onclick="closeModal('editBackdrop')">×</button></div>
+<form id="editForm">
+<input type="hidden" id="editId">
+<div class="form-grid">
+<div class="field"><label>اسم العميل *</label><input id="editName" required></div>
+<div class="field"><label>رقم الهاتف</label><input id="editPhone"></div>
+<div class="field"><label>نوع العقار</label><select id="editType"><option value="">اختر نوع العقار</option><option>شقة سكنية</option><option>محل تجاري</option><option>وحدة إدارية</option><option>أرض</option><option>فيلا</option><option>أخرى</option></select></div>
+<div class="field"><label>الميزانية بالجنيه</label><input id="editBudget" type="number" min="0"></div>
+<div class="field"><label>المقدم بالجنيه</label><input id="editDown" type="number" min="0"></div>
+<div class="field"><label>حالة العميل</label><select id="editStatus"><option>غير مؤكد</option><option>جاد</option><option>تم التواصل</option><option>تم البيع</option><option>غير مهتم</option></select></div>
+<div class="field"><label>مصدر العميل</label><input id="editSource"></div>
+<div class="field"><label>رابط المنشور</label><input id="editPost" type="url"></div>
+<div class="field wide"><label>ملاحظات</label><textarea id="editNotes" rows="3"></textarea></div>
+</div>
+<div class="modal-actions"><button class="primary-btn" id="updateBtn" type="submit">حفظ التعديلات</button><button class="outline-btn" type="button" onclick="closeModal('editBackdrop')">إلغاء</button></div>
+</form>
+</div>
+</div>
 
-    <section class="page" id="page-employees">
-      <div class="panel"><h3>إدارة الموظفين</h3><p style="color:var(--muted);font-size:13px">التصميم جاهز للتوسع مستقبلًا، لكن حسابات الموظفين وصلاحياتهم لم يتم تفعيلها بعد.</p></div>
-    </section>
-  </main>
+<!-- نافذة تفاصيل العميل -->
+<div class="modal-backdrop" id="detailsBackdrop">
+<div class="modal">
+<div class="modal-head"><h3>تفاصيل العميل</h3><button class="close-btn" type="button" onclick="closeModal('detailsBackdrop')">×</button></div>
+<div id="detailsContent" class="details-grid"></div>
+<div class="modal-actions"><button class="primary-btn" id="detailsEditBtn" type="button">تعديل بيانات العميل</button><button class="outline-btn" type="button" onclick="closeModal('detailsBackdrop')">إغلاق</button></div>
+</div>
 </div>
 
 <div id="toast"></div>
 
 <script>
-const SUPABASE_URL = 'https://waywutzzleuihnovxyjx.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_u502N0G_vwW7vd-OB9HnTQ_meUIT9Uv';
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL='https://waywutzzleuihnovxyjx.supabase.co';
+const SUPABASE_KEY='sb_publishable_u502N0G_vwW7vd-OB9HnTQ_meUIT9Uv';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentLeads = [];
-let currentUser = null;
-
-const $ = id => document.getElementById(id);
+let currentLeads=[];
+let currentUser=null;
+let selectedDetailsId=null;
+const $=id=>document.getElementById(id);
 
 function toast(message){
-  const el = $('toast');
-  el.textContent = message;
-  el.style.display = 'block';
-  clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(()=>el.style.display='none',3500);
+ const el=$('toast');
+ el.textContent=message;
+ el.style.display='block';
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.style.display='none',3500);
 }
-
 function escapeHTML(value){
-  return String(value ?? '').replace(/[&<>"']/g, c => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  })[c]);
+ return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-
 function money(value){
-  if(value === null || value === undefined || value === '') return '—';
-  return Number(value).toLocaleString('en-US') + ' ج.م';
+ if(value===null||value===undefined||value==='')return '—';
+ return Number(value).toLocaleString('en-US')+' ج.م';
 }
-
 function statusClass(status){
-  if(status === 'جاد' || status === 'تم البيع') return 'good';
-  if(status === 'غير مهتم') return 'bad';
-  return '';
+ if(status==='جاد'||status==='تم البيع')return 'good';
+ if(status==='غير مهتم')return 'bad';
+ return '';
 }
+function closeModal(id){$(id).classList.remove('open');}
+function openModal(id){$(id).classList.add('open');}
 
-function renderRows(leads, target, showSource=false){
-  const tbody = $(target);
-  if(!leads.length){
-    tbody.innerHTML = `<tr><td colspan="${showSource?7:5}" class="empty">لا توجد بيانات لعرضها حتى الآن</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = leads.map(lead => `
-    <tr>
-      <td><strong>${escapeHTML(lead.name)}</strong></td>
-      <td>${escapeHTML(lead.phone || '—')}</td>
-      <td>${escapeHTML(lead.property_type || '—')}</td>
-      <td>${money(lead.budget)}</td>
-      ${showSource ? `<td>${money(lead.down_payment)}</td>` : ''}
-      <td><span class="status ${statusClass(lead.status)}">${escapeHTML(lead.status || 'غير مؤكد')}</span></td>
-      ${showSource ? `<td>${escapeHTML(lead.source || '—')}</td>` : ''}
-    </tr>
-  `).join('');
+function renderRows(leads,target,showSource=false){
+ const tbody=$(target);
+ if(!leads.length){
+  tbody.innerHTML=`<tr><td colspan="${showSource?8:6}" class="empty">لا توجد بيانات لعرضها</td></tr>`;
+  return;
+ }
+ tbody.innerHTML=leads.map(lead=>`
+ <tr>
+ <td><strong>${escapeHTML(lead.name)}</strong></td>
+ <td>${escapeHTML(lead.phone||'—')}</td>
+ <td>${escapeHTML(lead.property_type||'—')}</td>
+ <td>${money(lead.budget)}</td>
+ ${showSource?`<td>${money(lead.down_payment)}</td>`:''}
+ <td><span class="status ${statusClass(lead.status)}">${escapeHTML(lead.status||'غير مؤكد')}</span></td>
+ ${showSource?`<td>${escapeHTML(lead.source||'—')}</td>`:''}
+ <td>
+ <button class="outline-btn" data-action="details" data-id="${escapeHTML(lead.id)}">تفاصيل</button>
+ ${showSource?`
+ <button class="outline-btn" data-action="edit" data-id="${escapeHTML(lead.id)}">تعديل</button>
+ <button class="outline-btn delete-btn" data-action="delete" data-id="${escapeHTML(lead.id)}">حذف</button>`:''}
+ </td>
+ </tr>`).join('');
 }
 
 function updateDashboard(){
-  $('totalCount').textContent = currentLeads.length;
-  $('pendingCount').textContent = currentLeads.filter(x => !x.status || x.status === 'غير مؤكد').length;
-  $('seriousCount').textContent = currentLeads.filter(x => x.status === 'جاد').length;
-  $('contactedCount').textContent = currentLeads.filter(x => x.status === 'تم التواصل').length;
-  renderRows(currentLeads.slice(0,5),'recentRows');
-  renderRows(currentLeads,'allRows',true);
+ $('totalCount').textContent=currentLeads.length;
+ $('pendingCount').textContent=currentLeads.filter(x=>!x.status||x.status==='غير مؤكد').length;
+ $('seriousCount').textContent=currentLeads.filter(x=>x.status==='جاد').length;
+ $('contactedCount').textContent=currentLeads.filter(x=>x.status==='تم التواصل').length;
+ renderRows(currentLeads.slice(0,5),'recentRows');
+ applyLeadFilters();
+}
+
+function applyLeadFilters(){
+ const term=$('leadSearch').value.trim().toLowerCase();
+ const status=$('statusFilter').value;
+ const type=$('typeFilter').value;
+ const filtered=currentLeads.filter(x=>{
+  const matchesText=String(x.name||'').toLowerCase().includes(term)||String(x.phone||'').toLowerCase().includes(term);
+  const matchesStatus=!status||x.status===status;
+  const matchesType=!type||x.property_type===type;
+  return matchesText&&matchesStatus&&matchesType;
+ });
+ renderRows(filtered,'allRows',true);
 }
 
 async function loadLeads(){
-  const {data,error} = await db.from('leads')
-    .select('*')
-    .order('created_at',{ascending:false});
-
-  if(error){
-    console.error('خطأ تحميل العملاء:',error);
-    toast('تعذر تحميل العملاء: ' + error.message);
-    return;
-  }
-  currentLeads = data || [];
-  updateDashboard();
+ const {data,error}=await db.from('leads').select('*').order('created_at',{ascending:false});
+ if(error){
+  console.error('خطأ تحميل العملاء:',error);
+  toast('تعذر تحميل العملاء: '+error.message);
+  return;
+ }
+ currentLeads=data||[];
+ updateDashboard();
 }
 
 function showApp(user){
-  currentUser = user;
-  $('loginScreen').classList.add('hidden');
-  $('app').classList.remove('hidden');
-  $('userEmail').textContent = user.email || 'الحساب الحالي';
-  $('todayDate').textContent = new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
-  loadLeads();
+ currentUser=user;
+ $('loginScreen').classList.add('hidden');
+ $('app').classList.remove('hidden');
+ $('userEmail').textContent=user.email||'الحساب الحالي';
+ $('todayDate').textContent=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
+ loadLeads();
 }
-
 function showLogin(){
-  currentUser = null;
-  $('app').classList.add('hidden');
-  $('loginScreen').classList.remove('hidden');
+ currentUser=null;
+ $('app').classList.add('hidden');
+ $('loginScreen').classList.remove('hidden');
 }
 
-$('loginForm').addEventListener('submit', async e=>{
-  e.preventDefault();
-  const btn = $('loginBtn');
-  btn.disabled = true;
-  btn.textContent = 'جارٍ تسجيل الدخول...';
-  $('loginMessage').textContent = '';
-
-  const {data,error} = await db.auth.signInWithPassword({
-    email:$('email').value.trim(),
-    password:$('password').value
-  });
-
-  btn.disabled = false;
-  btn.textContent = 'تسجيل الدخول';
-
-  if(error){
-    $('loginMessage').textContent = 'تعذر تسجيل الدخول: ' + error.message;
-    return;
-  }
-  showApp(data.user);
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const btn=$('loginBtn');
+ btn.disabled=true;btn.textContent='جارٍ تسجيل الدخول...';
+ $('loginMessage').textContent='';
+ const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ btn.disabled=false;btn.textContent='تسجيل الدخول';
+ if(error){$('loginMessage').textContent='تعذر تسجيل الدخول: '+error.message;return;}
+ showApp(data.user);
 });
 
 $('logoutBtn').addEventListener('click',async()=>{
-  const {error} = await db.auth.signOut();
-  if(error){toast('تعذر تسجيل الخروج: '+error.message);return;}
-  showLogin();
+ const {error}=await db.auth.signOut();
+ if(error){toast('تعذر تسجيل الخروج: '+error.message);return;}
+ showLogin();
 });
 
 $('leadForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(!currentUser){toast('سجّل الدخول أولاً');return;}
-
-  const btn = $('saveLeadBtn');
-  const form = e.currentTarget;
-  const f = new FormData(form);
-  const lead = {
-    name:String(f.get('name') || '').trim(),
-    phone:String(f.get('phone') || '').trim() || null,
-    property_type:String(f.get('property_type') || '').trim() || null,
-    budget:f.get('budget') ? Number(f.get('budget')) : null,
-    down_payment:f.get('down_payment') ? Number(f.get('down_payment')) : null,
-    status:String(f.get('status') || 'غير مؤكد'),
-    source:String(f.get('source') || '').trim() || null,
-    post_url:String(f.get('post_url') || '').trim() || null,
-    notes:String(f.get('notes') || '').trim() || null
-  };
-
-  btn.disabled = true;
-  btn.textContent = 'جارٍ الحفظ...';
-
-  const {data,error} = await db.from('leads')
-    .insert(lead)
-    .select()
-    .single();
-
-  btn.disabled = false;
-  btn.textContent = 'حفظ بيانات العميل';
-
-  if(error){
-    console.error('خطأ حفظ العميل:',error);
-    toast('لم يتم الحفظ: ' + error.message);
-    return;
-  }
-
-  if(!data){
-    toast('لم يصل تأكيد من قاعدة البيانات. راجع Supabase.');
-    return;
-  }
-
-  form.reset();
-  await loadLeads();
-  toast('تم حفظ العميل في قاعدة البيانات بنجاح');
-  showPage('leads');
+ e.preventDefault();
+ if(!currentUser){toast('سجّل الدخول أولاً');return;}
+ const btn=$('saveLeadBtn');
+ const form=e.currentTarget;
+ const f=new FormData(form);
+ const lead={
+  name:String(f.get('name')||'').trim(),
+  phone:String(f.get('phone')||'').trim()||null,
+  property_type:String(f.get('property_type')||'').trim()||null,
+  budget:f.get('budget')?Number(f.get('budget')):null,
+  down_payment:f.get('down_payment')?Number(f.get('down_payment')):null,
+  status:String(f.get('status')||'غير مؤكد'),
+  source:String(f.get('source')||'').trim()||null,
+  post_url:String(f.get('post_url')||'').trim()||null,
+  notes:String(f.get('notes')||'').trim()||null
+ };
+ btn.disabled=true;btn.textContent='جارٍ الحفظ...';
+ const {data,error}=await db.from('leads').insert(lead).select().single();
+ btn.disabled=false;btn.textContent='حفظ بيانات العميل';
+ if(error){console.error(error);toast('لم يتم الحفظ: '+error.message);return;}
+ if(!data){toast('لم يصل تأكيد من قاعدة البيانات');return;}
+ form.reset();
+ await loadLeads();
+ toast('تم حفظ العميل بنجاح');
+ showPage('leads');
 });
 
-$('leadSearch').addEventListener('input',e=>{
-  const term = e.target.value.trim().toLowerCase();
-  const filtered = currentLeads.filter(x =>
-    String(x.name || '').toLowerCase().includes(term) ||
-    String(x.phone || '').toLowerCase().includes(term)
-  );
-  renderRows(filtered,'allRows',true);
-});
+function findLead(id){return currentLeads.find(x=>String(x.id)===String(id));}
 
-function showPage(page){
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
-  document.querySelectorAll('.nav-btn[data-page]').forEach(el=>el.classList.remove('active'));
-  $('page-'+page).classList.add('active');
-  const activeButton = document.querySelector(`.nav-btn[data-page="${page}"]`);
-  if(activeButton) activeButton.classList.add('active');
-
-  const titles = {
-    dashboard:'لوحة التحكم',
-    add:'إضافة عميل جديد',
-    leads:'قاعدة بيانات العملاء',
-    search:'البحث عن عملاء جدد',
-    messages:'رسائل واتساب',
-    reports:'التقارير',
-    employees:'إدارة الموظفين'
-  };
-  $('pageTitle').textContent = titles[page] || 'عقارك';
-  $('sidebar').classList.remove('open');
+function editLead(id){
+ const lead=findLead(id);
+ if(!lead){toast('لم يتم العثور على العميل');return;}
+ $('editId').value=lead.id;
+ $('editName').value=lead.name||'';
+ $('editPhone').value=lead.phone||'';
+ $('editType').value=lead.property_type||'';
+ $('editBudget').value=lead.budget??'';
+ $('editDown').value=lead.down_payment??'';
+ $('editStatus').value=lead.status||'غير مؤكد';
+ $('editSource').value=lead.source||'';
+ $('editPost').value=lead.post_url||'';
+ $('editNotes').value=lead.notes||'';
+ closeModal('detailsBackdrop');
+ openModal('editBackdrop');
 }
 
-document.querySelectorAll('.nav-btn[data-page]').forEach(btn=>{
-  btn.addEventListener('click',()=>showPage(btn.dataset.page));
+$('editForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!currentUser){toast('سجّل الدخول أولاً');return;}
+ const id=$('editId').value;
+ const btn=$('updateBtn');
+ const updated={
+  name:$('editName').value.trim(),
+  phone:$('editPhone').value.trim()||null,
+  property_type:$('editType').value||null,
+  budget:$('editBudget').value?Number($('editBudget').value):null,
+  down_payment:$('editDown').value?Number($('editDown').value):null,
+  status:$('editStatus').value,
+  source:$('editSource').value.trim()||null,
+  post_url:$('editPost').value.trim()||null,
+  notes:$('editNotes').value.trim()||null
+ };
+ if(!updated.name){toast('اكتب اسم العميل');return;}
+ btn.disabled=true;btn.textContent='جارٍ حفظ التعديلات...';
+ const {data,error}=await db.from('leads').update(updated).eq('id',id).select().single();
+ btn.disabled=false;btn.textContent='حفظ التعديلات';
+ if(error){console.error('خطأ التعديل:',error);toast('لم يتم تعديل العميل: '+error.message);return;}
+ if(!data){toast('لم يتم العثور على العميل أو لا توجد صلاحية لتعديله');return;}
+ closeModal('editBackdrop');
+ await loadLeads();
+ toast('تم تحديث بيانات العميل بنجاح');
 });
 
+async function deleteLead(id){
+ const lead=findLead(id);
+ if(!lead){toast('لم يتم العثور على العميل');return;}
+ const confirmed=confirm('هل أنت متأكد من حذف العميل "'+lead.name+'"؟\nلا يمكن التراجع عن الحذف.');
+ if(!confirmed)return;
+ const {data,error}=await db.from('leads').delete().eq('id',id).select();
+ if(error){console.error('خطأ الحذف:',error);toast('لم يتم حذف العميل: '+error.message);return;}
+ if(!data||data.length===0){toast('لم يتم حذف العميل. تحقق من الصلاحيات.');return;}
+ await loadLeads();
+ toast('تم حذف العميل');
+}
+
+function showDetails(id){
+ const lead=findLead(id);
+ if(!lead){toast('لم يتم العثور على العميل');return;}
+ selectedDetailsId=id;
+ const fields=[
+  ['اسم العميل',lead.name],
+  ['رقم الهاتف',lead.phone],
+  ['نوع العقار',lead.property_type],
+  ['الميزانية',money(lead.budget)],
+  ['المقدم المتاح',money(lead.down_payment)],
+  ['حالة العميل',lead.status],
+  ['مصدر العميل',lead.source],
+  ['تاريخ الإضافة',lead.created_at?new Date(lead.created_at).toLocaleString('ar-EG'):'—'],
+  ['رابط المنشور',lead.post_url],
+  ['ملاحظات',lead.notes]
+ ];
+ $('detailsContent').innerHTML=fields.map(([label,value])=>`
+ <div class="detail-item ${label==='ملاحظات'||label==='رابط المنشور'?'wide':''}">
+ <small>${escapeHTML(label)}</small>
+ <strong>${label==='رابط المنشور'&&value?`<a href="${escapeHTML(value)}" target="_blank" rel="noopener noreferrer">فتح المنشور</a>`:escapeHTML(value||'—')}</strong>
+ </div>`).join('');
+ openModal('detailsBackdrop');
+}
+$('detailsEditBtn').addEventListener('click',()=>{
+ if(selectedDetailsId)editLead(selectedDetailsId);
+});
+
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-action]');
+ if(!btn)return;
+ const id=btn.dataset.id;
+ const action=btn.dataset.action;
+ if(action==='details')showDetails(id);
+ if(action==='edit')editLead(id);
+ if(action==='delete')deleteLead(id);
+});
+
+$('leadSearch').addEventListener('input',applyLeadFilters);
+$('statusFilter').addEventListener('change',applyLeadFilters);
+$('typeFilter').addEventListener('change',applyLeadFilters);
+
+function showPage(page){
+ document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+ document.querySelectorAll('.nav-btn[data-page]').forEach(el=>el.classList.remove('active'));
+ $('page-'+page).classList.add('active');
+ const activeButton=document.querySelector(`.nav-btn[data-page="${page}"]`);
+ if(activeButton)activeButton.classList.add('active');
+ const titles={dashboard:'لوحة التحكم',add:'إضافة عميل جديد',leads:'قاعدة بيانات العملاء',search:'البحث عن عملاء جدد',messages:'رسائل واتساب',reports:'التقارير',employees:'إدارة الموظفين'};
+ $('pageTitle').textContent=titles[page]||'عقارك';
+ $('sidebar').classList.remove('open');
+}
+
+document.querySelectorAll('.nav-btn[data-page]').forEach(btn=>btn.addEventListener('click',()=>showPage(btn.dataset.page)));
 $('mobileMenu').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
 
+document.querySelectorAll('.modal-backdrop').forEach(backdrop=>{
+ backdrop.addEventListener('click',e=>{
+  if(e.target===backdrop)backdrop.classList.remove('open');
+ });
+});
+
 db.auth.onAuthStateChange((event,session)=>{
-  if(event === 'SIGNED_OUT') showLogin();
+ if(event==='SIGNED_OUT')showLogin();
 });
 
 (async()=>{
-  const {data,error} = await db.auth.getSession();
-  if(error){
-    console.error(error);
-    showLogin();
-    return;
-  }
-  if(data.session) showApp(data.session.user);
-  else showLogin();
+ const {data,error}=await db.auth.getSession();
+ if(error){console.error(error);showLogin();return;}
+ if(data.session)showApp(data.session.user);
+ else showLogin();
 })();
 </script>
 </body>
