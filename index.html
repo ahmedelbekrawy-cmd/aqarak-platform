@@ -821,5 +821,159 @@ db.auth.onAuthStateChange((event,session)=>{
  else showLogin();
 })();
 </script>
+ 
+<style>
+#aqSearchHelper .search-card{
+  border:1px solid #E8ECF2;border-radius:12px;
+  padding:15px;margin:12px 0;background:#fff
+}
+#aqSearchHelper .search-card h4{
+  color:#10264B;margin:0 0 7px;font-size:14px
+}
+#aqSearchHelper .search-card p{
+  color:#8290A3;font-size:12px;margin:0 0 12px
+}
+#aqSearchHelper .search-links{
+  display:flex;gap:8px;flex-wrap:wrap
+}
+#aqSearchHelper .search-links a{
+  display:inline-block;text-decoration:none;
+  padding:8px 12px;border-radius:8px;
+  font-size:12px;font-weight:700;
+  background:#10264B;color:white
+}
+#aqSearchHelper .search-links a.facebook{
+  background:#B99A50;color:#10264B
+}
+#aqSearchHelper .search-links a.bing{
+  background:#EEF2F7;color:#10264B
+}
+#aqSearchHelper .search-warning{
+  background:#FBF8F0;border:1px solid #E9DDBD;
+  padding:12px;border-radius:9px;
+  color:#806A35;font-size:12px;line-height:1.9
+}
+</style>
+
+<script>
+(function(){
+  if(document.getElementById('aqSearchHelper')) return;
+
+  const requestForm=document.getElementById('requestForm');
+  if(!requestForm) return;
+
+  const originalPanel=requestForm.closest('.panel');
+  if(!originalPanel) return;
+
+  const panel=document.createElement('div');
+  panel.className='panel';
+  panel.id='aqSearchHelper';
+
+  panel.innerHTML=`
+    <div class="panel-head">
+      <div>
+        <h3>محرك البحث عن المشترين</h3>
+        <p>بحث مساعد في المصادر العامة عن طلبات الشراء بمدينة السادات</p>
+      </div>
+    </div>
+
+    <div class="search-warning">
+      اختر نوع العقار وافتح نتائج البحث. راجع المنشور بنفسك للتأكد
+      من أن صاحبه مشتري وليس سمسارًا، ثم احفظ الطلب في النموذج الموجود أسفل الصفحة.
+      البحث لا يجمع المنشورات تلقائيًا.
+    </div>
+
+    <div id="aqSearchCards"></div>
+  `;
+
+  originalPanel.parentNode.insertBefore(panel,originalPanel);
+
+  const searches=[
+    {
+      title:'شقق سكنية',
+      description:'البحث عن أشخاص يريدون شراء شقق في مدينة السادات.',
+      terms:[
+        '"مطلوب شقة" "مدينة السادات"',
+        '"عايز أشتري شقة" السادات',
+        '"بدور على شقة" "مدينة السادات"'
+      ]
+    },
+    {
+      title:'محلات تجارية',
+      description:'البحث عن طلبات شراء المحلات التجارية.',
+      terms:[
+        '"مطلوب محل للشراء" "مدينة السادات"',
+        '"عايز أشتري محل" السادات',
+        '"مطلوب محل تمليك" السادات'
+      ]
+    },
+    {
+      title:'أراضي',
+      description:'البحث عن أشخاص يبحثون عن أراضٍ للشراء.',
+      terms:[
+        '"مطلوب أرض" "مدينة السادات"',
+        '"عايز أشتري قطعة أرض" السادات',
+        '"أبحث عن أرض للشراء" السادات'
+      ]
+    },
+    {
+      title:'طلبات شراء متنوعة',
+      description:'بحث عام عن أشخاص لديهم رغبة فعلية في الشراء.',
+      terms:[
+        '"محتاج أشتري" "مدينة السادات" عقار',
+        '"مطلوب شراء عقار" "مدينة السادات"',
+        '"بدور على عقار" السادات'
+      ]
+    }
+  ];
+
+  const container=document.getElementById('aqSearchCards');
+
+  searches.forEach(category=>{
+    const card=document.createElement('div');
+    card.className='search-card';
+
+    const title=document.createElement('h4');
+    title.textContent=category.title;
+
+    const description=document.createElement('p');
+    description.textContent=category.description;
+
+    const links=document.createElement('div');
+    links.className='search-links';
+
+    category.terms.forEach(term=>{
+      const googleQuery=term+' -سمسار -وسيط';
+      const facebookQuery=term+' site:facebook.com/groups';
+
+      const google=document.createElement('a');
+      google.href='https://www.google.com/search?q='+encodeURIComponent(googleQuery);
+      google.target='_blank';
+      google.rel='noopener noreferrer';
+      google.textContent='بحث Google';
+
+      const facebook=document.createElement('a');
+      facebook.className='facebook';
+      facebook.href='https://www.google.com/search?q='+encodeURIComponent(facebookQuery);
+      facebook.target='_blank';
+      facebook.rel='noopener noreferrer';
+      facebook.textContent='مجموعات فيسبوك';
+
+      const bing=document.createElement('a');
+      bing.className='bing';
+      bing.href='https://www.bing.com/search?q='+encodeURIComponent(term);
+      bing.target='_blank';
+      bing.rel='noopener noreferrer';
+      bing.textContent='بحث Bing';
+
+      links.append(google,facebook,bing);
+    });
+
+    card.append(title,description,links);
+    container.appendChild(card);
+  });
+})();
+</script>
+
 </body>
 </html>
