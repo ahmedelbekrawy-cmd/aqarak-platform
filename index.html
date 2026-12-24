@@ -101,6 +101,10 @@ tr:last-child td{border-bottom:0}
 .detail-item small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
 .detail-item strong{font-size:13px;overflow-wrap:anywhere}
 .detail-item.wide{grid-column:1/-1}
+.score{font-weight:800;color:var(--navy)}
+.score-high{color:#16845B}
+.score-mid{color:#98772F}
+.score-low{color:#B54747}
 @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:750px){
 .sidebar{width:250px;transform:translateX(100%);transition:.25s}
@@ -207,14 +211,63 @@ tr:last-child td{border-bottom:0}
 </div>
 </section>
 
+<!-- قسم رصد طلبات الشراء -->
 <section class="page" id="page-search">
 <div class="panel">
-<div class="panel-head"><div><h3>البحث عن عملاء جدد</h3><p>مساحة مخصصة لإضافة مصادر البحث العامة عن الراغبين في الشراء.</p></div></div>
-<div class="feature-grid">
-<div class="feature-card"><div class="feature-icon">⌕</div><h3>رصد طلبات الشراء</h3><p>سيتم تخصيص هذا القسم للبحث في المصادر العامة المتاحة عن أشخاص يعلنون عن رغبتهم في شراء عقار.</p></div>
-<div class="feature-card"><div class="feature-icon">▤</div><h3>مراجعة العملاء المحتملين</h3><p>مراجعة الطلبات والتحقق من جديتها قبل إضافتها إلى قاعدة بيانات العملاء.</p></div>
+<div class="panel-head">
+<div><h3>رصد طلبات الشراء</h3><p>سجّل الطلبات العقارية المنشورة علنًا وراجع مؤشرات جديتها.</p></div>
 </div>
-<div class="notice">محرك البحث لم يتم توصيله بعد. هذه واجهة مبدئية فقط، ولا يتم حاليًا جلب منشورات أو بيانات من فيسبوك تلقائيًا.</div>
+<div class="notice" style="margin-top:0;margin-bottom:18px">
+هذا القسم يسجل وينظم الطلبات التي تعثر عليها في المصادر العامة. لا يقوم حاليًا بسحب منشورات فيسبوك تلقائيًا. أدخل رابط المنشور العام فقط، ولا تضف بيانات خاصة أو أرقامًا غير منشورة علنًا.
+</div>
+
+<form id="requestForm">
+<div class="form-grid">
+<div class="field"><label>مصدر الطلب *</label>
+<select name="source" required>
+<option value="">اختر المصدر</option>
+<option>Facebook</option><option>مجموعات فيسبوك عامة</option><option>موقع إعلانات عقارية</option><option>موقع آخر</option><option>مصدر آخر</option>
+</select></div>
+<div class="field"><label>رابط المنشور العام</label><input name="source_url" type="url" placeholder="https://..."></div>
+<div class="field wide"><label>نص طلب الشراء كما نُشر *</label><textarea name="post_text" rows="4" required placeholder="انسخ نص الطلب المنشور علنًا هنا..."></textarea></div>
+<div class="field"><label>المدينة</label><input name="city" value="مدينة السادات"></div>
+<div class="field"><label>نوع العقار</label>
+<select name="property_type">
+<option value="">غير محدد</option><option>شقة سكنية</option><option>محل تجاري</option><option>وحدة إدارية</option><option>أرض</option><option>فيلا</option><option>أخرى</option>
+</select></div>
+<div class="field"><label>الغرض من الشراء</label>
+<select name="purpose"><option value="">غير محدد</option><option>سكن</option><option>استثمار</option><option>تجاري</option><option>إداري</option></select></div>
+<div class="field"><label>الميزانية من (جنيه)</label><input name="budget_min" type="number" min="0" placeholder="مثال: 1000000"></div>
+<div class="field"><label>الميزانية إلى (جنيه)</label><input name="budget_max" type="number" min="0" placeholder="مثال: 1500000"></div>
+<div class="field"><label>المقدم المتاح (جنيه)</label><input name="down_payment" type="number" min="0" placeholder="إن ذُكر في المنشور"></div>
+<div class="field"><label>تاريخ نشر الطلب</label><input name="posted_at" type="date"></div>
+<div class="field"><label>وسيلة تواصل منشورة علنًا</label><input name="public_contact" placeholder="لا تضع إلا ما نشره صاحبه علنًا"></div>
+<div class="field wide"><label>ملاحظات المراجعة</label><textarea name="notes" rows="2" placeholder="مثلاً: ذكر مساحة محددة أو موعد شراء أو مقدم متاح..."></textarea></div>
+</div>
+<button class="primary-btn" id="saveRequestBtn" type="submit">حفظ الطلب وتقييمه</button>
+</form>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<div><h3>الطلبات المرصودة</h3><p>الطلبات المحفوظة في حسابك</p></div>
+<button class="outline-btn" id="refreshRequestsBtn" type="button">تحديث القائمة</button>
+</div>
+<div class="search-row">
+<input id="requestSearch" placeholder="ابحث في نص الطلب أو المدينة...">
+<select id="requestStatusFilter">
+<option value="">كل الحالات</option><option>جديد</option><option>يحتاج مراجعة</option><option>تم التحقق</option><option>غير جاد</option><option>تم التواصل</option>
+</select>
+<select id="requestTypeFilter">
+<option value="">كل أنواع العقارات</option><option>شقة سكنية</option><option>محل تجاري</option><option>وحدة إدارية</option><option>أرض</option><option>فيلا</option><option>أخرى</option>
+</select>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>المصدر</th><th>نوع العقار</th><th>المدينة</th><th>الميزانية</th><th>مؤشر الجدية</th><th>الحالة</th><th>التفاصيل</th></tr></thead>
+<tbody id="requestRows"><tr><td colspan="7" class="empty">جارٍ تحميل الطلبات...</td></tr></tbody>
+</table>
+</div>
 </div>
 </section>
 
@@ -259,6 +312,25 @@ tr:last-child td{border-bottom:0}
 </div>
 </div>
 
+<!-- نافذة تفاصيل طلب الشراء -->
+<div class="modal-backdrop" id="requestDetailsBackdrop">
+<div class="modal">
+<div class="modal-head"><h3>تفاصيل طلب الشراء</h3><button class="close-btn" type="button" onclick="closeModal('requestDetailsBackdrop')">×</button></div>
+<div id="requestDetailsContent" class="details-grid"></div>
+<div class="field" style="margin-top:15px">
+<label>تحديث حالة الطلب</label>
+<select id="requestDetailsStatus">
+<option>جديد</option><option>يحتاج مراجعة</option><option>تم التحقق</option><option>غير جاد</option><option>تم التواصل</option>
+</select>
+</div>
+<div class="modal-actions">
+<button class="primary-btn" id="updateRequestStatusBtn" type="button">حفظ الحالة</button>
+<button class="outline-btn delete-btn" id="deleteRequestBtn" type="button">حذف الطلب</button>
+<button class="outline-btn" type="button" onclick="closeModal('requestDetailsBackdrop')">إغلاق</button>
+</div>
+</div>
+</div>
+
 <div id="toast"></div>
 
 <script>
@@ -267,8 +339,10 @@ const SUPABASE_KEY='sb_publishable_u502N0G_vwW7vd-OB9HnTQ_meUIT9Uv';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentLeads=[];
+let currentRequests=[];
 let currentUser=null;
 let selectedDetailsId=null;
+let selectedRequestId=null;
 const $=id=>document.getElementById(id);
 
 function toast(message){
@@ -286,8 +360,8 @@ function money(value){
  return Number(value).toLocaleString('en-US')+' ج.م';
 }
 function statusClass(status){
- if(status==='جاد'||status==='تم البيع')return 'good';
- if(status==='غير مهتم')return 'bad';
+ if(status==='جاد'||status==='تم البيع'||status==='تم التحقق')return 'good';
+ if(status==='غير مهتم'||status==='غير جاد')return 'bad';
  return '';
 }
 function closeModal(id){$(id).classList.remove('open');}
@@ -350,6 +424,92 @@ async function loadLeads(){
  updateDashboard();
 }
 
+/* تقييم مبدئي لمؤشرات جدية طلب الشراء */
+function evaluateRequest(request){
+ const text=String(request.post_text||'').toLowerCase();
+ let score=0;
+ const reasons=[];
+
+ const strongIntent=['محتاج اشتري','محتاج أشتري','عايز اشتري','عاوز اشتري','عايز أشتري','عاوز أشتري','مطلوب شراء','بدور على شقة','ابحث عن شقة','عايز شقة','عاوز شقة','مطلوب شقة'];
+ if(strongIntent.some(word=>text.includes(word))){
+  score+=25;reasons.push('صياغة واضحة لنية الشراء');
+ }else if(/شراء|اشتري|أشتري|محتاج|مطلوب|بدور/.test(text)){
+  score+=12;reasons.push('توجد كلمات تشير إلى رغبة في الشراء');
+ }
+
+ if(request.property_type){
+  score+=10;reasons.push('حدد نوع العقار');
+ }
+ if(request.city&&request.city.includes('السادات')){
+  score+=10;reasons.push('حدد مدينة السادات');
+ }else if(request.city){
+  score+=5;reasons.push('حدد مدينة');
+ }
+ if(request.budget_min||request.budget_max){
+  score+=15;reasons.push('ذكر ميزانية محددة');
+ }
+ if(request.down_payment){
+  score+=15;reasons.push('ذكر مقدمًا متاحًا');
+ }
+ if(/فوري|حاليًا|حالا|الشهر|خلال شهر|قريب|جاهز|للحجز|للتعاقد/.test(text)){
+  score+=10;reasons.push('ذكر توقيت أو استعداد قريب');
+ }
+ if(request.purpose){
+  score+=5;reasons.push('حدد الغرض من الشراء');
+ }
+ if(request.source_url){
+  score+=5;reasons.push('يوجد رابط للمنشور الأصلي');
+ }
+ score=Math.min(score,100);
+ return {score,reasons};
+}
+
+async function loadRequests(){
+ $('requestRows').innerHTML='<tr><td colspan="7" class="empty">جارٍ تحميل الطلبات...</td></tr>';
+ const {data,error}=await db.from('buyer_requests').select('*').order('found_at',{ascending:false});
+ if(error){
+  console.error('خطأ تحميل طلبات الشراء:',error);
+  $('requestRows').innerHTML='<tr><td colspan="7" class="empty">تعذر تحميل الطلبات: '+escapeHTML(error.message)+'</td></tr>';
+  return;
+ }
+ currentRequests=data||[];
+ applyRequestFilters();
+}
+
+function applyRequestFilters(){
+ const term=$('requestSearch').value.trim().toLowerCase();
+ const status=$('requestStatusFilter').value;
+ const type=$('requestTypeFilter').value;
+ const filtered=currentRequests.filter(item=>{
+  const text=String(item.post_text||'').toLowerCase();
+  const city=String(item.city||'').toLowerCase();
+  const matchesText=!term||text.includes(term)||city.includes(term)||String(item.source||'').toLowerCase().includes(term);
+  return matchesText&&(!status||item.status===status)&&(!type||item.property_type===type);
+ });
+ renderRequests(filtered);
+}
+
+function renderRequests(items){
+ const tbody=$('requestRows');
+ if(!items.length){
+  tbody.innerHTML='<tr><td colspan="7" class="empty">لا توجد طلبات مطابقة حتى الآن</td></tr>';
+  return;
+ }
+ tbody.innerHTML=items.map(item=>{
+  const score=Number(item.seriousness_score||0);
+  const scoreClass=score>=65?'score-high':score>=35?'score-mid':'score-low';
+  return `<tr>
+   <td>${escapeHTML(item.source||'—')}</td>
+   <td>${escapeHTML(item.property_type||'غير محدد')}</td>
+   <td>${escapeHTML(item.city||'—')}</td>
+   <td>${item.budget_min||item.budget_max?escapeHTML(money(item.budget_min))+' - '+escapeHTML(money(item.budget_max)):'—'}</td>
+   <td><span class="score ${scoreClass}">${score}/100</span></td>
+   <td><span class="status ${statusClass(item.status)}">${escapeHTML(item.status||'جديد')}</span></td>
+   <td><button class="outline-btn" data-request-action="details" data-id="${escapeHTML(item.id)}">التفاصيل</button></td>
+  </tr>`;
+ }).join('');
+}
+
 function showApp(user){
  currentUser=user;
  $('loginScreen').classList.add('hidden');
@@ -357,6 +517,7 @@ function showApp(user){
  $('userEmail').textContent=user.email||'الحساب الحالي';
  $('todayDate').textContent=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
  loadLeads();
+ loadRequests();
 }
 function showLogin(){
  currentUser=null;
@@ -460,20 +621,9 @@ async function deleteLead(id){
  if(!lead){toast('لم يتم العثور على العميل');return;}
  const confirmed=confirm('هل أنت متأكد من حذف العميل "'+lead.name+'"؟\nلا يمكن التراجع عن الحذف.');
  if(!confirmed)return;
-
  const {data,error}=await db.from('leads').delete().eq('id',id).select();
-
- if(error){
-  console.error('خطأ الحذف:',error);
-  toast('لم يتم حذف العميل: '+error.message);
-  return;
- }
-
- if(!data||data.length===0){
-  toast('لم يتم حذف العميل. تحقق من الصلاحيات.');
-  return;
- }
-
+ if(error){console.error('خطأ الحذف:',error);toast('لم يتم حذف العميل: '+error.message);return;}
+ if(!data||data.length===0){toast('لم يتم حذف العميل. تحقق من الصلاحيات.');return;}
  closeModal('detailsBackdrop');
  await loadLeads();
  toast('تم حذف العميل بنجاح');
@@ -484,16 +634,11 @@ function showDetails(id){
  if(!lead){toast('لم يتم العثور على العميل');return;}
  selectedDetailsId=id;
  const fields=[
-  ['اسم العميل',lead.name],
-  ['رقم الهاتف',lead.phone],
-  ['نوع العقار',lead.property_type],
-  ['الميزانية',money(lead.budget)],
-  ['المقدم المتاح',money(lead.down_payment)],
-  ['حالة العميل',lead.status],
-  ['مصدر العميل',lead.source],
+  ['اسم العميل',lead.name],['رقم الهاتف',lead.phone],['نوع العقار',lead.property_type],
+  ['الميزانية',money(lead.budget)],['المقدم المتاح',money(lead.down_payment)],
+  ['حالة العميل',lead.status],['مصدر العميل',lead.source],
   ['تاريخ الإضافة',lead.created_at?new Date(lead.created_at).toLocaleString('ar-EG'):'—'],
-  ['رابط المنشور',lead.post_url],
-  ['ملاحظات',lead.notes]
+  ['رابط المنشور',lead.post_url],['ملاحظات',lead.notes]
  ];
  $('detailsContent').innerHTML=fields.map(([label,value])=>`
  <div class="detail-item ${label==='ملاحظات'||label==='رابط المنشور'?'wide':''}">
@@ -503,27 +648,146 @@ function showDetails(id){
  openModal('detailsBackdrop');
 }
 
-$('detailsEditBtn').addEventListener('click',()=>{
- if(selectedDetailsId)editLead(selectedDetailsId);
+$('detailsEditBtn').addEventListener('click',()=>{if(selectedDetailsId)editLead(selectedDetailsId);});
+$('detailsDeleteBtn').addEventListener('click',()=>{if(selectedDetailsId)deleteLead(selectedDetailsId);});
+
+/* حفظ طلب شراء جديد */
+$('requestForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!currentUser){toast('سجّل الدخول أولاً');return;}
+ const form=e.currentTarget;
+ const f=new FormData(form);
+ const request={
+  source:String(f.get('source')||'').trim(),
+  source_url:String(f.get('source_url')||'').trim()||null,
+  post_text:String(f.get('post_text')||'').trim(),
+  city:String(f.get('city')||'مدينة السادات').trim()||'مدينة السادات',
+  property_type:String(f.get('property_type')||'').trim()||null,
+  purpose:String(f.get('purpose')||'').trim()||null,
+  budget_min:f.get('budget_min')?Number(f.get('budget_min')):null,
+  budget_max:f.get('budget_max')?Number(f.get('budget_max')):null,
+  down_payment:f.get('down_payment')?Number(f.get('down_payment')):null,
+  public_contact:String(f.get('public_contact')||'').trim()||null,
+  posted_at:f.get('posted_at')?new Date(f.get('posted_at')+'T12:00:00').toISOString():null,
+  notes:String(f.get('notes')||'').trim()||null
+ };
+
+ if(request.budget_min&&request.budget_max&&request.budget_min>request.budget_max){
+  toast('الميزانية من لا يمكن أن تكون أكبر من الميزانية إلى');
+  return;
+ }
+
+ const evaluation=evaluateRequest(request);
+ request.seriousness_score=evaluation.score;
+ request.score_reason=evaluation.reasons.join('، ');
+ request.status='جديد';
+
+ const btn=$('saveRequestBtn');
+ btn.disabled=true;btn.textContent='جارٍ حفظ الطلب...';
+ const {data,error}=await db.from('buyer_requests').insert(request).select().single();
+ btn.disabled=false;btn.textContent='حفظ الطلب وتقييمه';
+
+ if(error){
+  console.error('خطأ حفظ طلب الشراء:',error);
+  if(error.code==='23505'){
+   toast('هذا المنشور مسجل بالفعل في قاعدة البيانات');
+  }else{
+   toast('لم يتم حفظ الطلب: '+error.message);
+  }
+  return;
+ }
+ if(!data){toast('لم يصل تأكيد من قاعدة البيانات');return;}
+ form.reset();
+ form.querySelector('[name="city"]').value='مدينة السادات';
+ await loadRequests();
+ toast('تم حفظ الطلب. مؤشر الجدية المبدئي: '+evaluation.score+' من 100');
 });
 
-$('detailsDeleteBtn').addEventListener('click',()=>{
- if(selectedDetailsId)deleteLead(selectedDetailsId);
+/* تفاصيل طلب الشراء */
+function findRequest(id){return currentRequests.find(x=>String(x.id)===String(id));}
+
+function showRequestDetails(id){
+ const item=findRequest(id);
+ if(!item){toast('لم يتم العثور على الطلب');return;}
+ selectedRequestId=id;
+ const fields=[
+  ['المصدر',item.source],
+  ['المدينة',item.city],
+  ['نوع العقار',item.property_type],
+  ['الغرض من الشراء',item.purpose],
+  ['الميزانية من',money(item.budget_min)],
+  ['الميزانية إلى',money(item.budget_max)],
+  ['المقدم',money(item.down_payment)],
+  ['وسيلة تواصل منشورة',item.public_contact],
+  ['تاريخ النشر',item.posted_at?new Date(item.posted_at).toLocaleDateString('ar-EG'):'—'],
+  ['تاريخ الرصد',item.found_at?new Date(item.found_at).toLocaleString('ar-EG'):'—'],
+  ['مؤشر الجدية',String(item.seriousness_score||0)+' من 100'],
+  ['أسباب التقييم',item.score_reason],
+  ['نص المنشور',item.post_text],
+  ['ملاحظات',item.notes]
+ ];
+ $('requestDetailsContent').innerHTML=fields.map(([label,value])=>`
+ <div class="detail-item ${['نص المنشور','أسباب التقييم','ملاحظات'].includes(label)?'wide':''}">
+ <small>${escapeHTML(label)}</small>
+ <strong>${escapeHTML(value||'—')}</strong>
+ </div>`).join('')+
+ (item.source_url?`<div class="detail-item wide"><small>رابط المنشور الأصلي</small><strong><a href="${escapeHTML(item.source_url)}" target="_blank" rel="noopener noreferrer">فتح المنشور</a></strong></div>`:'');
+ $('requestDetailsStatus').value=item.status||'جديد';
+ openModal('requestDetailsBackdrop');
+}
+
+$('updateRequestStatusBtn').addEventListener('click',async()=>{
+ if(!selectedRequestId)return;
+ const btn=$('updateRequestStatusBtn');
+ btn.disabled=true;btn.textContent='جارٍ الحفظ...';
+ const {data,error}=await db.from('buyer_requests')
+  .update({status:$('requestDetailsStatus').value})
+  .eq('id',selectedRequestId).select().single();
+ btn.disabled=false;btn.textContent='حفظ الحالة';
+ if(error){toast('تعذر تحديث الحالة: '+error.message);return;}
+ if(!data){toast('لم يتم تحديث الحالة');return;}
+ closeModal('requestDetailsBackdrop');
+ await loadRequests();
+ toast('تم تحديث حالة الطلب');
+});
+
+$('deleteRequestBtn').addEventListener('click',async()=>{
+ if(!selectedRequestId)return;
+ const item=findRequest(selectedRequestId);
+ if(!item)return;
+ if(!confirm('هل أنت متأكد من حذف طلب الشراء؟'))return;
+ const {data,error}=await db.from('buyer_requests')
+  .delete().eq('id',selectedRequestId).select();
+ if(error){toast('تعذر حذف الطلب: '+error.message);return;}
+ if(!data||data.length===0){toast('لم يتم حذف الطلب. تحقق من الصلاحيات.');return;}
+ closeModal('requestDetailsBackdrop');
+ selectedRequestId=null;
+ await loadRequests();
+ toast('تم حذف طلب الشراء');
 });
 
 document.addEventListener('click',e=>{
  const btn=e.target.closest('button[data-action]');
- if(!btn)return;
- const id=btn.dataset.id;
- const action=btn.dataset.action;
- if(action==='details')showDetails(id);
- if(action==='edit')editLead(id);
- if(action==='delete')deleteLead(id);
+ if(btn){
+  const id=btn.dataset.id;
+  const action=btn.dataset.action;
+  if(action==='details')showDetails(id);
+  if(action==='edit')editLead(id);
+  if(action==='delete')deleteLead(id);
+ }
+ const requestBtn=e.target.closest('button[data-request-action]');
+ if(requestBtn&&requestBtn.dataset.requestAction==='details'){
+  showRequestDetails(requestBtn.dataset.id);
+ }
 });
 
 $('leadSearch').addEventListener('input',applyLeadFilters);
 $('statusFilter').addEventListener('change',applyLeadFilters);
 $('typeFilter').addEventListener('change',applyLeadFilters);
+$('requestSearch').addEventListener('input',applyRequestFilters);
+$('requestStatusFilter').addEventListener('change',applyRequestFilters);
+$('requestTypeFilter').addEventListener('change',applyRequestFilters);
+$('refreshRequestsBtn').addEventListener('click',loadRequests);
 
 function showPage(page){
  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
@@ -531,9 +795,10 @@ function showPage(page){
  $('page-'+page).classList.add('active');
  const activeButton=document.querySelector(`.nav-btn[data-page="${page}"]`);
  if(activeButton)activeButton.classList.add('active');
- const titles={dashboard:'لوحة التحكم',add:'إضافة عميل جديد',leads:'قاعدة بيانات العملاء',search:'البحث عن عملاء جدد',messages:'رسائل واتساب',reports:'التقارير',employees:'إدارة الموظفين'};
+ const titles={dashboard:'لوحة التحكم',add:'إضافة عميل جديد',leads:'قاعدة بيانات العملاء',search:'رصد طلبات الشراء',messages:'رسائل واتساب',reports:'التقارير',employees:'إدارة الموظفين'};
  $('pageTitle').textContent=titles[page]||'عقارك';
  $('sidebar').classList.remove('open');
+ if(page==='search')loadRequests();
 }
 
 document.querySelectorAll('.nav-btn[data-page]').forEach(btn=>btn.addEventListener('click',()=>showPage(btn.dataset.page)));
