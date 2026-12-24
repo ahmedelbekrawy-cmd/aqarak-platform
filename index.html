@@ -66,6 +66,7 @@ button{cursor:pointer}
 .outline-btn{background:#fff;border:1px solid var(--border);border-radius:9px;padding:7px 11px;color:var(--navy);font-size:11px;font-weight:700}
 .outline-btn:hover{border-color:var(--gold)}
 .delete-btn{color:#B54747;border-color:#F0DADA}
+.delete-btn:hover{background:#FCEEEE;border-color:#B54747}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:750px}
 th{text-align:right;color:var(--muted);font-size:11px;font-weight:700;background:#F8F9FB;padding:12px}
@@ -250,7 +251,11 @@ tr:last-child td{border-bottom:0}
 <div class="modal">
 <div class="modal-head"><h3>تفاصيل العميل</h3><button class="close-btn" type="button" onclick="closeModal('detailsBackdrop')">×</button></div>
 <div id="detailsContent" class="details-grid"></div>
-<div class="modal-actions"><button class="primary-btn" id="detailsEditBtn" type="button">تعديل بيانات العميل</button><button class="outline-btn" type="button" onclick="closeModal('detailsBackdrop')">إغلاق</button></div>
+<div class="modal-actions">
+<button class="primary-btn" id="detailsEditBtn" type="button">تعديل بيانات العميل</button>
+<button class="outline-btn delete-btn" id="detailsDeleteBtn" type="button">حذف العميل</button>
+<button class="outline-btn" type="button" onclick="closeModal('detailsBackdrop')">إغلاق</button>
+</div>
 </div>
 </div>
 
@@ -455,11 +460,23 @@ async function deleteLead(id){
  if(!lead){toast('لم يتم العثور على العميل');return;}
  const confirmed=confirm('هل أنت متأكد من حذف العميل "'+lead.name+'"؟\nلا يمكن التراجع عن الحذف.');
  if(!confirmed)return;
+
  const {data,error}=await db.from('leads').delete().eq('id',id).select();
- if(error){console.error('خطأ الحذف:',error);toast('لم يتم حذف العميل: '+error.message);return;}
- if(!data||data.length===0){toast('لم يتم حذف العميل. تحقق من الصلاحيات.');return;}
+
+ if(error){
+  console.error('خطأ الحذف:',error);
+  toast('لم يتم حذف العميل: '+error.message);
+  return;
+ }
+
+ if(!data||data.length===0){
+  toast('لم يتم حذف العميل. تحقق من الصلاحيات.');
+  return;
+ }
+
+ closeModal('detailsBackdrop');
  await loadLeads();
- toast('تم حذف العميل');
+ toast('تم حذف العميل بنجاح');
 }
 
 function showDetails(id){
@@ -485,8 +502,13 @@ function showDetails(id){
  </div>`).join('');
  openModal('detailsBackdrop');
 }
+
 $('detailsEditBtn').addEventListener('click',()=>{
  if(selectedDetailsId)editLead(selectedDetailsId);
+});
+
+$('detailsDeleteBtn').addEventListener('click',()=>{
+ if(selectedDetailsId)deleteLead(selectedDetailsId);
 });
 
 document.addEventListener('click',e=>{
